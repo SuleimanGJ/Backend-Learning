@@ -1,3 +1,10 @@
+// console.log(__filename); // Full path to current file
+// console.log(__dirname);  // Directory of current file
+// console.log(module);     // Object with info about current module
+// console.log(exports);    // Shortcut to module.exports
+// console.log(require);    // Function to import other modules
+
+
 const Module = require('module');
 
 // 1 example
