@@ -4,8 +4,8 @@ import { getAllTask, createTask, updateTask, deleteTask } from "../controllers/t
 
 const router = Router();
 
-router.ger("/", auth , getAllTask);
-router.post("/:id", auth, createTask);
+router.get("/", auth , getAllTask);
+router.post("/", auth, createTask);
 router.put("/:id", auth, updateTask);
 router.delete("/:id", auth, deleteTask);
 

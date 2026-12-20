@@ -7,8 +7,8 @@ import taskRoutes from "./routes/task.routes.js";
 const app = express();
 const PORT = 3000;
 
+
 app.use(express.json());
-app.use(cookieParser());
 
 app.use(session({
     secret: "your-secret-key",
@@ -20,7 +20,9 @@ app.use(session({
         maxAge: 1000 * 60 * 60 * 24,
     }
 
-}))
+}));
+
+app.use(cookieParser());
 
 app.get("/", (req, res) => {
     res.send("Welcome to the test route");

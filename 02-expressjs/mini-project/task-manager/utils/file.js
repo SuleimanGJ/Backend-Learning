@@ -3,15 +3,18 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.join(__filename);
+const __dirname = path.dirname(__filename);
  
 const filePath = path.join(__dirname, "data", "tasks.json");
+const dirPath = path.dirname(filePath);
 
 if(!fs.existsSync(filePath)){
-    fs.mkdirSync(filePath);
+    fs.mkdirSync(dirPath, { recursive: true }); // Create the folder, not the file
     fs.writeFileSync(filePath, "[]", "utf8");
-    console.log(`Folder created!`);
+    console.log(`Folder and tasks.json created!`);
 }
+
+
 
 
 const readTasks = () => {
@@ -25,7 +28,7 @@ const readTasks = () => {
 };
 
 
-const writeTasks = (tasks) => {
+const writeTask = (tasks) => {
     try {
         fs.writeFileSync(filePath, JSON.stringify(tasks, null, 2), "utf8");
     } catch (error) {
@@ -34,4 +37,4 @@ const writeTasks = (tasks) => {
     }
 };
 
-export { readTasks, writeTasks };
+export { readTasks, writeTask };

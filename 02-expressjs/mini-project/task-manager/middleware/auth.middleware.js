@@ -1,7 +1,7 @@
 export const auth = (req, res, next) => {
-    if(!req.session && !req.session.user){
-        res.status(401).json({ message: "Unauthorized" });
+    // console.log("Auth Middleware: " + req.session.user);
+    if(req.session && req.session.user){
+        return next();
     };
-
-    next();
+    res.status(401).json({ message: "Unauthorized" });
 }

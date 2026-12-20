@@ -6,6 +6,6 @@ const router = Router();
 router.post("/login", Login);
 
 
-router.ger("/logout", Logout);
+router.get("/logout", Logout);
 
 export default router;
