@@ -1,4 +1,4 @@
--- Active: 1736351091953@@127.0.0.1@3306@amityuniversity
+-- Active: 1797792653985@@127.0.0.1@3306@univ
 -- truncate delte the data of the table
 
 TRUNCATE TABLE student;
