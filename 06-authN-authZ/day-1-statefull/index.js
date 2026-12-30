@@ -3,8 +3,9 @@ import dotenv from "dotenv";
 dotenv.config();
 import session from "express-session";
 
-import { connectDB } from "../config/db.js";
-import userRouter from "../routes/user.routes.js";
+import { connectDB } from "./config/db.js";
+import userRouter from "./routes/user.routes.js";
+import taskRouter from "./routes/task.routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -17,7 +18,7 @@ app.use(session({
     resave: false,
     saveUninitialized: true,
     cookie: {
-        maxAge: 60000 // 1000 * 60
+        maxAge: 1000 * 60 * 60 * 24 // 1day
     }
 }));
 
@@ -26,6 +27,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/user", userRouter);
+app.use("/api/task", taskRouter);
 
 connectDB()
 .then(() => {

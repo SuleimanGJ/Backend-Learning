@@ -3,7 +3,7 @@ import { signup, login, logout } from "../controllers/user.controller.js";
 
 const router = Router();
 
-router.post("/siggup", signup);
+router.post("/signup", signup);
 router.post("/login", login);
 router.post("/logout", logout);
 
